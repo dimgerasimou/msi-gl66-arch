@@ -2,7 +2,7 @@
 
 ## `msi-ec`
 
-[msi-ec][https://github.com/BeardOverflow/msi-ec] gives functionality for
+[msi-ec](https://github.com/BeardOverflow/msi-ec) gives functionality for
 specific hardware stuff. Fan control, leds, battery etc.
 
 ## Audio
@@ -23,4 +23,8 @@ All keys work properly and are registered, except fn+F8 (keyboard lighting)
 This needs to be registered. `rgbkey` in this repo registers it.
 
 OpenRGB works for controlling the keyboard. For an example on how to give toggle
-functionality to `rgbkey` see my [binaries][https://github.com/dimgerasimou/binaries].
+functionality to `rgbkey` see my [binaries](https://github.com/dimgerasimou/binaries).
+
+## License
+
+This guide and the underlying projects are licensed under the GNU General Public License v3. See the LICENSE file for details.

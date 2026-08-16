@@ -1,0 +1,1 @@
+SUBSYSTEM=="leds", KERNEL=="platform::mute", RUN+="/usr/bin/chgrp ledctl /sys%p/brightness", RUN+="/usr/bin/chmod g+w /sys%p/brightness"

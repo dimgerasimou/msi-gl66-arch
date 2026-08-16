@@ -1,0 +1,2 @@
+evdev:atkbd:dmi:*
+ KEYBOARD_KEY_8e=prog1

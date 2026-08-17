@@ -2,21 +2,19 @@
 # Keeps platform::mute LED in sync with the default PipeWire/PulseAudio sink mute state.
 set -euo pipefail
 
-LED=/sys/class/leds/platform::mute/brightness
-
 sync_state() {
-    local muted
-    muted=$(pactl get-sink-mute @DEFAULT_SINK@ 2>/dev/null | grep -o "yes\|no" || echo "no")
-    if [ "$muted" = "yes" ]; then
-        echo 1 > "$LED"
-    else
-        echo 0 > "$LED"
-    fi
+	local muted
+	muted=$(pactl get-sink-mute @DEFAULT_SINK@ 2>/dev/null | grep -o "yes\|no" || echo "no")
+	if [ "$muted" = "yes" ]; then
+		msiecctl --set mute_led=1
+	else
+		msiecctl --set mute_led=0
+	fi
 }
 
 sync_state
 pactl subscribe | while read -r line; do
-    case "$line" in
-        *"'change' on sink"*) sync_state ;;
-    esac
+	case "$line" in
+		*"'change' on sink"*) sync_state ;;
+	esac
 done

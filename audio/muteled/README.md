@@ -11,16 +11,6 @@ accurate.
 make install
 ```
 
-Run as your normal user — it calls `sudo` internally only for the parts
-that need root (group creation, binary install, udev rule). Log out/in
-once after the first install so your new `ledctl` group membership applies.
-
-## Check it's working
-
-```bash
-make status
-```
-
 ## Uninstall
 
 ```bash
@@ -29,5 +19,4 @@ make uninstall
 
 ## Notes
 
-- LED name assumed: `platform::mute`. Check yours with `ls /sys/class/leds/`.
-- Requires `msi-ec` loaded and PipeWire (`pactl`) available.
+- Requires `msi-ec` loaded and PipeWire (`pactl`) available and [msiecctl](https://github.com/dimgerasimou/msiecctl).

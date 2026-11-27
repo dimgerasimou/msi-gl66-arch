@@ -1,9 +1,10 @@
 [Unit]
 Description=Sync speaker-mute LED to PipeWire sink mute state
 After=pipewire.service pipewire-pulse.service
+StartLimitIntervalSec=0
 
 [Service]
-ExecStart=/usr/local/bin/muteled-sync
+ExecStart=%h/.local/bin/muteled-sync
 Restart=on-failure
 RestartSec=2
 

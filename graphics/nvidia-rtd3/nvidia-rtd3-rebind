@@ -1,0 +1,42 @@
+#!/bin/sh
+# Linux 7.3 breaks RTD3 detection in nvidia's async probe; reprobe from userspace.
+# https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1507
+set -e
+
+DEV=0000:01:00.0
+DRV=/sys/bus/pci/drivers/nvidia
+
+busy() {
+    fuser -v /dev/nvidia* /dev/dri/by-path/pci-$DEV-*
+}
+
+modprobe nvidia_drm
+udevadm settle
+
+i=0
+while [ ! -e $DRV/$DEV ]; do
+    i=$((i + 1))
+    [ $i -le 20 ] || { echo "nvidia not bound to $DEV"; exit 1; }
+    sleep 0.5
+done
+
+if grep -q 'Runtime D3 status: *Enabled' /proc/driver/nvidia/gpus/$DEV/power; then
+    echo "RTD3 already enabled"
+    exit 0
+fi
+
+i=0
+while busy; do
+    i=$((i + 1))
+    [ $i -le 10 ] || { echo "GPU in use, not rebinding"; exit 1; }
+    sleep 1
+done
+
+trap 'modprobe nvidia_drm' EXIT
+
+for m in nvidia_drm nvidia_uvm nvidia_modeset; do
+    if [ -d /sys/module/$m ]; then rmmod $m; fi
+done
+
+echo $DEV > $DRV/unbind
+echo $DEV > $DRV/bind

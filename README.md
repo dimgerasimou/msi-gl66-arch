@@ -17,6 +17,9 @@ The systemd service `muteled` in this repo solves that problem.
 
 No optimus-manager is needed since the `nvidia-open` with `nvidia-prime` works perfectly.
 
+On Linux 7.3 the dGPU no longer powers off. [`nvidia-rtd3`](graphics/nvidia-rtd3)
+in this repo works around it until the driver is fixed.
+
 ## Keyboard
 
 All keys work properly and are registered, except fn+F8 (keyboard lighting)

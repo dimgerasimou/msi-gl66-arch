@@ -1,0 +1,14 @@
+[Unit]
+Description=Rebind the NVIDIA GPU to enable runtime D3
+After=systemd-modules-load.service systemd-udev-trigger.service
+Before=display-manager.service ly.service ly@tty2.service
+Before=nvidia-powerd.service nvidia-persistenced.service
+Before=powerprofile.service xgpuprofile.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/nvidia-rtd3-rebind
+TimeoutStartSec=60
+
+[Install]
+WantedBy=multi-user.target
